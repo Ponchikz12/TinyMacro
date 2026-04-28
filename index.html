@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultra Macro Pro | Standalone Automation</title>
+    <style>
+        :root {
+            --bg: #09090e;
+            --card: #12121e;
+            --accent: #a6e3a1;
+            --accent-hover: #ffffff;
+            --text: #cdd6f4;
+            --subtext: #9399b2;
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        * { box-sizing: border-box; transition: all 0.3s ease; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Фоновое свечение */
+        .glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 30%, rgba(166, 227, 161, 0.05), transparent 70%);
+            z-index: -1;
+        }
+
+        /* Переключатель языка */
+        .header-nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: flex-end;
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        .lang-btn {
+            background: var(--glass);
+            border: 1px solid #313244;
+            color: var(--text);
+            padding: 8px 16px;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        .lang-btn:hover {
+            border-color: var(--accent);
+            background: rgba(166, 227, 161, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 20px 60px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(166, 227, 161, 0.1);
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            border: 1px solid var(--accent);
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            margin: 0 0 20px;
+            letter-spacing: -2px;
+            background: linear-gradient(to right, #fff, #89b4fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--subtext);
+            margin-bottom: 40px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #11111b;
+            padding: 20px 50px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            text-decoration: none;
+            border-radius: 14px;
+            box-shadow: 0 0 30px rgba(166, 227, 161, 0.3);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-5px) scale(1.02);
+            background: var(--accent-hover);
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Инструкции */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card);
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid #1e1e2e;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            background: #161625;
+        }
+
+        .step-num {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 5rem;
+            font-weight: 900;
+            color: rgba(166, 227, 161, 0.03);
+            pointer-events: none;
+        }
+
+        .card h3 {
+            color: var(--accent);
+            margin-top: 0;
+            font-size: 1.4rem;
+        }
+
+        .card p {
+            color: var(--subtext);
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            color: #45475a;
+            font-size: 0.9rem;
+            border-top: 1px solid #1e1e2e;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8rem; }
+            .hero { padding-top: 100px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow"></div>
+
+    <nav class="header-nav">
+        <button class="lang-btn" onclick="toggleLang()">RU / EN</button>
+    </nav>
+
+    <section class="hero">
+        <div class="badge" id="badge-text">✓ FULL PORTABLE | NO INSTALL REQUIRED</div>
+        <h1 id="main-title">ULTRA MACRO PRO</h1>
+        <p id="sub-title">Профессиональный инструмент для автоматизации. Записывайте действия и создавайте свои .EXE приложения в пару кликов.</p>
+        
+        <a href="https://download1324.mediafire.com/pfd1vtr64nvgeIWsF1ZdrlBOMpdPJnHKKCMRLQWN33xZAf7tionW6vTJsnMwpXazc9oMiXVMmS3Y4BxE8KI2loL6NFUHLrrfhUDGi_mGgeRFpxQy93BwLYdhC2_dD-yIA5Z9ut-jDIUZ-AiXq_QCQlRfmhRTyPRsVn8VOrI_gS5EDw/d0cg2z207dvu0g0/TinyMacro.exe" 
+           class="download-btn" id="dl-text">
+            DOWNLOAD .EXE
+        </a>
+    </section>
+
+    <main class="container">
+        <h2 class="section-title" id="instr-title">Как это работает?</h2>
+        <div class="grid" id="steps-container">
+            </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Ultra Macro Pro Team. Built with Python & PyQt6.</p>
+    </footer>
+
+    <script>
+        let lang = 'RU';
+
+        const data = {
+            'RU': {
+                badge: '✓ FULL PORTABLE | БЕЗ УСТАНОВКИ',
+                title: 'ULTRA MACRO PRO',
+                subtitle: 'Автоматизируйте любую рутину. Записывайте движения мыши и нажатия клавиш, настраивайте скорость и делитесь результатом.',
+                dl: 'СКАЧАТЬ .EXE',
+                instrTitle: 'Инструкция',
+                steps: [
+                    { t: 'Запись', d: 'Нажмите горячую клавишу (F8), чтобы начать захват движений мыши и клавиатуры.' },
+                    { t: 'Настройка', d: 'Измените скорость в настройках, если нужно ускорить выполнение макроса до 50 000 раз.' },
+                    { t: 'Экспорт', d: 'Кнопка "Создать EXE" соберет ваш макрос в отдельную программу, которой не нужен Python.' },
+                    { t: 'Portable', d: 'Просто закиньте файл на флешку. Все зависимости уже внутри, запуск мгновенный.' }
+                ]
+            },
+            'EN': {
+                badge: '✓ FULL PORTABLE | NO INSTALLATION',
+                title: 'ULTRA MACRO PRO',
+                subtitle: 'Automate any routine. Record mouse movements and keystrokes, adjust speed, and share the results.',
+                dl: 'DOWNLOAD .EXE',
+                instrTitle: 'Instructions',
+                steps: [
+                    { t: 'Record', d: 'Press the hotkey (F8) to start capturing mouse movements and keyboard inputs.' },
+                    { t: 'Configure', d: 'Adjust the speed in settings if you need to speed up macro execution by up to 50,000x.' },
+                    { t: 'Export', d: 'The "Create EXE" button compiles your macro into a standalone app that doesn\'t need Python.' },
+                    { t: 'Portable', d: 'Just put the file on a USB drive. All dependencies are included, and it launches instantly.' }
+                ]
+            }
+        };
+
+        function render() {
+            const current = data[lang];
+            document.getElementById('badge-text').innerText = current.badge;
+            document.getElementById('main-title').innerText = current.title;
+            document.getElementById('sub-title').innerText = current.subtitle;
+            document.getElementById('dl-text').innerText = current.dl;
+            document.getElementById('instr-title').innerText = current.instrTitle;
+
+            const container = document.getElementById('steps-container');
+            container.innerHTML = '';
+            current.steps.forEach((s, i) => {
+                container.innerHTML += `
+                    <div class="card">
+                        <div class="step-num">${i + 1}</div>
+                        <h3>${s.t}</h3>
+                        <p>${s.d}</p>
+                    </div>
+                `;
+            });
+        }
+
+        function toggleLang() {
+            lang = lang === 'RU' ? 'EN' : 'RU';
+            render();
+        }
+
+        // Первый запуск
+        render();
+    </script>
+</body>
+</html>
